@@ -49,13 +49,14 @@ python -m flet_cli.cli run
 
 ## Đóng gói cho Windows
 
-Cần bật Developer Mode của Windows (`start ms-settings:developers`).
-
 ```bash
-flet build windows -v
+python -m pip install pyinstaller
+python -m flet_cli.cli pack src/main.py -n RemoveObject -i src/assets/icon.ico -y
 ```
 
-Kết quả nằm trong `build\windows`. File `.exe` cần các file đi kèm, vì vậy hãy sao chép cả thư mục. Xem thêm [hướng dẫn đóng gói của Flet](https://flet.dev/docs/publish/windows/).
+Kết quả là một file duy nhất `dist/RemoveObject.exe` (khoảng 320 MB), chạy được mà không cần cài Python. Mỗi lần mở, file này phải tự giải nén nên mất hơn 10 giây. Thêm `-D` để đóng gói thành thư mục (khoảng 760 MB): mở nhanh hơn, nhưng phải sao chép cả thư mục.
+
+File exe không kèm model LaMa; máy mới cần có mạng ở lần xóa đầu tiên.
 
 ## Kiểm thử
 
